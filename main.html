@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 聊天界面</title>
+    <style>
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .input-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        #messageInput {
+            flex: 1;
+            padding: 10px;
+        }
+        #response {
+            white-space: pre-wrap;
+            border: 1px solid #ccc;
+            padding: 15px;
+            min-height: 100px;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="input-container">
+            <input type="text" id="messageInput" placeholder="请输入您的问题...">
+            <button onclick="handleSend()">发送</button>
+        </div>
+        <div id="response"></div>
+    </div>
+
+    <script src="chat.js"></script>
+    <script>
+        async function handleSend() {
+            const messageInput = document.getElementById('messageInput');
+            const responseDiv = document.getElementById('response');
+            const message = messageInput.value;
+            
+            if (!message) return;
+            
+            responseDiv.textContent = '正在获取回复...';
+            
+            try {
+                const result = await sendMessage(message);
+                responseDiv.textContent = result;
+            } catch (error) {
+                responseDiv.textContent = '发生错误: ' + error.message;
+            }
+            
+            messageInput.value = '';
+        }
+    </script>
+</body>
+</html>
